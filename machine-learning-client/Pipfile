@@ -15,6 +15,7 @@ pytest = "*"
 pytest-cov = "*"
 pylint = "*"
 black = "*"
+mongomock = "*"
 
 [requires]
 python_version = "3.14"
