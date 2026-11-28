@@ -8,19 +8,19 @@
 - For local development: Python 3.14 and [pipenv](https://pipenv.pypa.io/)
 
 ### Configure
-
+ 
 ```bash
 cp env.example .env
 ```
 
 ### Run with Docker
-
+ 
 ```bash
 docker compose up --build
 ```
 
 The web app runs at <http://localhost:5000>.
-
+ 
 ### Run locally
 
 ```bash
@@ -35,3 +35,15 @@ cd web-app
 pipenv install --dev
 pipenv run flask --app app run --port 5000
 ```
+
+## Database
+
+The database is MongoDB, run in a Docker container from MongoDB's official image.
+
+- **With Docker Compose:** `docker compose up --build` starts the database along with the other containers.
+- **Locally:** start it with `docker run --name mongodb -d -p 27017:27017 mongo` (see "Run locally" above).
+The database settings are in `.env` (copied from `env.example`):
+
+- `MONGO_URI`: the database address (`mongodb://localhost:27017`). Docker Compose sets this to `mongodb://mongodb:27017` for the containers.
+- `MONGO_DBNAME`: the database name (`prkitchen`).
+No starter data is needed. The database starts empty, and the machine learning client adds results as photos are analyzed.
