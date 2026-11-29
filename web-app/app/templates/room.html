@@ -11,11 +11,5 @@
   </label>
   <button type="submit">Check busyness</button>
 </form>
-{% if error %}
-  <p role="alert">{{ error }}</p>
-{% endif %}
-
-{% if people_count is defined %}
-  <p>People detected: {{ people_count }}</p>
-  <p>Busyness: {{ busyness }}</p>
-{% endif %}{% endblock %}
+<!-- TODO: show people count and busyness level -->
+{% endblock %}
